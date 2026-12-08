@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomodoro de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scenery">
+    <svg class="cloud cloud-left" viewBox="0 0 180 65">
+      <path d="M35 58 H145 C160 58 170 48 170 36 C170 25 161 16 150 15 C146 6 136 0 124 0 C112 0 102 7 98 17 C93 13 86 11 79 11 C64 11 52 22 50 36 C47 35 43 34 39 34 C26 34 16 44 16 56 C16 57 25 58 35 58 Z" />
+    </svg>
+
+    <svg class="cloud cloud-right" viewBox="0 0 180 65">
+      <path d="M35 58 H145 C160 58 170 48 170 36 C170 25 161 16 150 15 C146 6 136 0 124 0 C112 0 102 7 98 17 C93 13 86 11 79 11 C64 11 52 22 50 36 C47 35 43 34 39 34 C26 34 16 44 16 56 C16 57 25 58 35 58 Z" />
+    </svg>
+
+    <svg class="ground-svg" viewBox="0 0 1440 160" preserveAspectRatio="none">
+      <path
+        class="bushes-shape"
+        d="M0,62 Q105,24 210,56 Q310,16 415,52 Q520,25 630,58 Q745,19 860,54 Q970,22 1085,57 Q1200,17 1320,53 Q1385,32 1440,56 L1440,160 L0,160 Z"
+      />
+      <path
+        class="grass-shape"
+        d="M0,122 Q380,114 740,121 Q1100,127 1440,117 L1440,160 L0,160 Z"
+      />
+    </svg>
+  </div>
+
+  <main class="container">
+    <header>
+      <div class="title-wrap">
+        <svg class="paw-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 10c-2.2 0-4 1.8-4 4 0 1.7 1.3 3 3 3h2c1.7 0 3-1.3 3-3 0-2.2-1.8-4-4-4zm-5.5 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm11 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9 7.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+        </svg>
+        <h1>Pomodoro de Estudos</h1>
+      </div>
+
+      <div class="mode-selector">
+        <button id="btn-25" class="mode-btn active">25 min / 5 min</button>
+        <button id="btn-50" class="mode-btn">50 min / 10 min</button>
+      </div>
+    </header>
+
+    <section class="timer-card">
+      <div class="roof-accent"></div>
+      <span id="status-badge" class="badge focus">Hora de Focar</span>
+      <div id="timer-display" class="time">25:00</div>
+
+      <div class="cycles">
+        <p id="cycle-text">Ciclo 1 de 4</p>
+        <div class="dots" id="cycle-dots">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btn-iniciar" class="action-btn primary">Iniciar</button>
+        <button id="btn-pausar" class="action-btn">Pausar</button>
+        <button id="btn-reiniciar" class="action-btn">Reiniciar</button>
+      </div>
+    </section>
+
+    <section class="task-card">
+      <div class="task-input-row">
+        <input
+          type="text"
+          id="study-input"
+          placeholder="O que vamos estudar hoje?"
+          maxlength="60"
+        />
+        <button type="button" id="add-task-btn" title="Adicionar assunto">+</button>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
